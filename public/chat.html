@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="chat-page">
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img id="userAvatar" src="assets/images/default-avatar.png" alt="User Avatar">
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">Loading...</h3>
+                    <p id="userStatus">Online</p>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-icon" id="profileBtn" title="Profile">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="btn-icon" id="logoutBtn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search users or messages...">
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="chats">
+                    <i class="fas fa-comments"></i>
+                    <span>Chats</span>
+                </button>
+                <button class="nav-tab" data-tab="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </button>
+                <button class="nav-tab" data-tab="rooms">
+                    <i class="fas fa-door-open"></i>
+                    <span>Rooms</span>
+                </button>
+            </div>
+            
+            <!-- Content Lists -->
+            <div class="content-lists">
+                <!-- Chats List -->
+                <div class="content-list active" id="chatsList">
+                    <div class="list-header">
+                        <h4>Recent Chats</h4>
+                        <button class="btn-icon" id="newChatBtn" title="New Chat">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="list-items" id="chatsItems">
+                        <!-- Chat items will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Users List -->
+                <div class="content-list" id="usersList">
+                    <div class="list-header">
+                        <h4>Online Users</h4>
+                        <button class="btn-icon" id="refreshUsersBtn" title="Refresh">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="list-items" id="usersItems">
+                        <!-- User items will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Rooms List -->
+                <div class="content-list" id="roomsList">
+                    <div class="list-header">
+                        <h4>Chat Rooms</h4>
+                        <button class="btn-icon" id="newRoomBtn" title="Create Room">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="list-items" id="roomsItems">
+                        <!-- Room items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-info">
+                    <div class="chat-avatar">
+                        <img id="chatAvatar" src="assets/images/default-avatar.png" alt="Chat Avatar">
+                        <div class="online-indicator" id="chatOnlineIndicator"></div>
+                    </div>
+                    <div class="chat-details">
+                        <h3 id="chatName">Select a chat</h3>
+                        <p id="chatStatus">Start a conversation</p>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" id="searchChatBtn" title="Search in chat">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn-icon" id="moreOptionsBtn" title="More options">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Messages Area -->
+            <div class="messages-container">
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be loaded here -->
+                    <div class="welcome-message">
+                        <div class="welcome-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Welcome to Real-Time Chat</h3>
+                        <p>Select a chat from the sidebar to start messaging</p>
+                    </div>
+                </div>
+                
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">Someone is typing...</span>
+                </div>
+            </div>
+            
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <div class="message-input-wrapper">
+                    <button class="btn-icon" id="attachBtn" title="Attach file">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <div class="message-input">
+                        <textarea id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+                        <button class="btn-icon" id="emojiBtn" title="Add emoji">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                    </div>
+                    <button class="btn-icon btn-send" id="sendBtn" title="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <!-- File Upload Input -->
+                <input type="file" id="fileInput" style="display: none;" multiple>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profile Settings</h3>
+                <button class="btn-icon modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Avatar</label>
+                        <div class="avatar-upload">
+                            <img id="profileAvatar" src="assets/images/default-avatar.png" alt="Profile Avatar">
+                            <button type="button" class="btn btn-secondary" id="changeAvatarBtn">Change Avatar</button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileFirstName">First Name</label>
+                            <input type="text" id="profileFirstName" name="first_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileLastName">Last Name</label>
+                            <input type="text" id="profileLastName" name="last_name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileBio">Bio</label>
+                        <textarea id="profileBio" name="bio" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePassword">New Password (optional)</label>
+                        <input type="password" id="profilePassword" name="password">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="newChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Chat</h3>
+                <button class="btn-icon modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="newChatSearch" placeholder="Search users...">
+                </div>
+                <div class="users-list" id="newChatUsersList">
+                    <!-- Users will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="assets/js/chat.js"></script>
+    <script src="assets/js/websocket.js"></script>
+</body>
+</html>

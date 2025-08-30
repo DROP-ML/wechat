@@ -1,0 +1,50 @@
+# Environment files
+.env
+.env.local
+.env.production
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Upload directories
+/public/uploads/avatars/*
+/public/uploads/files/*
+!/public/uploads/avatars/.gitkeep
+!/public/uploads/files/.gitkeep
+
+# Logs
+/logs/*
+!/logs/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Cache
+/cache/
+*.cache
+
+# Backup files
+*.bak
+*.backup
+
+# Composer
+composer.lock
+
+# SSL certificates
+*.pem
+*.key
+*.crt
